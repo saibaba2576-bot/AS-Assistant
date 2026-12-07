@@ -1,0 +1,115 @@
+
+<!DOCTYPE html>
+<html lang="mr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AS Assistant</title>
+<style>
+body {
+  margin: 0;
+  background: #101114;
+  color: white;
+  font-family: Arial, sans-serif;
+  text-align: center;
+}
+.container {
+  padding: 35px 20px;
+}
+h1 {
+  color: #d6ae55;
+  font-size: 34px;
+}
+p { color: #aaa; }
+.circle {
+  width: 145px;
+  height: 145px;
+  border-radius: 50%;
+  background: linear-gradient(135deg,#d6ae55,#664b19);
+  margin: 45px auto 25px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 55px;
+  box-shadow: 0 0 35px #a77b2b66;
+}
+button {
+  background: #d6ae55;
+  color: #111;
+  border: none;
+  border-radius: 30px;
+  padding: 15px 28px;
+  font-size: 17px;
+  margin: 10px;
+}
+#answer {
+  margin-top: 30px;
+  padding: 18px;
+  background: #202126;
+  border-radius: 15px;
+  min-height: 50px;
+}
+</style>
+</head>
+<body>
+<div class="container">
+  <h1>AS ASSISTANT</h1>
+  <p>Your Personal AI Assistant</p>
+
+  <div class="circle">AS</div>
+
+  <h2>नमस्कार! मी AS आहे.</h2>
+  <p>मला काहीही विचारा.</p>
+
+  <button onclick="startVoice()">🎤 Voice सुरू करा</button>
+  <button onclick="stopVoice()">Stop</button>
+
+  <div id="answer">तुमची वाट पाहत आहे...</div>
+</div>
+
+<script>
+let recognition;
+
+function speak(text) {
+  let msg = new SpeechSynthesisUtterance(text);
+  msg.lang = "mr-IN";
+  speechSynthesis.speak(msg);
+}
+
+function startVoice() {
+  const SR = window.SpeechRecognition ||
+             window.webkitSpeechRecognition;
+
+  if (!SR) {
+    document.getElementById("answer").innerText =
+      "तुमच्या ब्राउजरमध्ये Voice Recognition उपलब्ध नाही.";
+    return;
+  }
+
+  recognition = new SR();
+  recognition.lang = "mr-IN";
+  recognition.continuous = true;
+  recognition.interimResults = false;
+
+  recognition.onresult = function(event) {
+    let text = event.results[event.results.length-1][0].transcript;
+    document.getElementById("answer").innerText =
+      "तुम्ही: " + text;
+
+    if (text.toLowerCase().includes("hello")) {
+      speak("नमस्कार! मी AS Assistant आहे.");
+    } else {
+      speak("तुमचे म्हणणे मला समजले. मी AS Assistant आहे.");
+    }
+  };
+
+  recognition.start();
+}
+
+function stopVoice() {
+  if (recognition) recognition.stop();
+  speechSynthesis.cancel();
+}
+</script>
+</body>
+</html>
