@@ -92,6 +92,7 @@ function startVoice() {
   recognition.interimResults = false;
 
   
+
 recognition.onresult = function(event) {
   let text = event.results[
     event.results.length - 1
@@ -99,6 +100,12 @@ recognition.onresult = function(event) {
 
   document.getElementById("answer").innerText =
     "तुम्ही म्हणालात: " + text;
+
+  let msg = new SpeechSynthesisUtterance(text);
+  msg.lang = "mr-IN";
+  speechSynthesis.cancel();
+  speechSynthesis.speak(msg);
+};
 
   speak("तुम्ही म्हणालात: " + text);
 };
